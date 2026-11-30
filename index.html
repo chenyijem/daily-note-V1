@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="個人生活儀表版：時間與新北市天氣" />
+  <title>我的日常儀表版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="dashboard-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-label="我的日常儀表版">
+        <span class="brand-dot"></span>
+        <span>MY DAY</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="live-indicator"><i></i> LIVE</span>
+        <span id="last-updated">同步中</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換深色模式" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">深色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-grid" aria-labelledby="greeting">
+      <div class="hero-copy">
+        <p class="eyebrow">PERSONAL DASHBOARD / 01</p>
+        <h1 id="greeting">早安，<span>今天也要好好生活。</span></h1>
+      </div>
+      <div class="time-card glass-card">
+        <div class="time-card-label">現在時間</div>
+        <div class="clock" id="clock" aria-live="polite">--:--:--</div>
+        <div class="date-line"><span id="today-date">載入日期中</span><span class="separator">·</span><span id="weekday">星期--</span></div>
+      </div>
+    </section>
+
+    <section class="weather-section" aria-labelledby="weather-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WEATHER / NEW TAIPEI</p>
+          <h2 id="weather-title">新北市天氣</h2>
+        </div>
+        <button class="refresh-button" id="refresh-weather" type="button" aria-label="重新整理天氣資料">↻ <span>更新資料</span></button>
+      </div>
+
+      <div class="current-weather glass-card" id="current-weather">
+        <div class="weather-main">
+          <div class="weather-icon" id="current-icon" aria-hidden="true">☀︎</div>
+          <div>
+            <p class="weather-status" id="current-status">取得天氣中…</p>
+            <div class="temperature"><span id="current-temp">--</span><sup>°C</sup></div>
+            <p class="feels-like">體感溫度 <strong id="feels-like">--°</strong></p>
+          </div>
+        </div>
+        <div class="weather-details">
+          <div class="detail-item"><span class="detail-icon">💧</span><div><small>濕度</small><strong id="humidity">--%</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">💨</span><div><small>風速</small><strong id="wind-speed">-- km/h</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">☂</span><div><small>降雨機率</small><strong id="rain-chance">--%</strong></div></div>
+        </div>
+      </div>
+
+      <div class="forecast-header">
+        <h3>未來一週</h3>
+        <span>每日預報</span>
+      </div>
+      <div class="forecast-grid" id="forecast-grid" aria-live="polite">
+        <div class="loading-state">正在整理一週天氣…</div>
+      </div>
+    </section>
+
+    <section class="currency-section" aria-labelledby="currency-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CURRENCY / TWD</p>
+          <h2 id="currency-title">外匯匯率</h2>
+        </div>
+        <span class="currency-updated" id="currency-updated">更新日期：載入中</span>
+      </div>
+      <div class="currency-grid" id="currency-grid" aria-live="polite">
+        <div class="loading-state">正在取得外匯資料…</div>
+      </div>
+    </section>
+
+    <section class="tools-section" aria-labelledby="tools-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TOOLS / QUICK CALCULATOR</p>
+          <h2 id="tools-title">簡易計算機</h2>
+        </div>
+      </div>
+      <div class="tools-grid">
+        <div class="calculator-card glass-card">
+          <div class="calculator-display" id="calculator-display" aria-live="polite">0</div>
+          <div class="calculator-keys" id="calculator-keys">
+            <button type="button" data-action="clear" class="calculator-key key-muted">AC</button>
+            <button type="button" data-action="backspace" class="calculator-key key-muted">⌫</button>
+            <button type="button" data-value="%" class="calculator-key key-muted">%</button>
+            <button type="button" data-value="÷" class="calculator-key key-operator">÷</button>
+            <button type="button" data-value="7" class="calculator-key">7</button><button type="button" data-value="8" class="calculator-key">8</button><button type="button" data-value="9" class="calculator-key">9</button><button type="button" data-value="×" class="calculator-key key-operator">×</button>
+            <button type="button" data-value="4" class="calculator-key">4</button><button type="button" data-value="5" class="calculator-key">5</button><button type="button" data-value="6" class="calculator-key">6</button><button type="button" data-value="−" class="calculator-key key-operator">−</button>
+            <button type="button" data-value="1" class="calculator-key">1</button><button type="button" data-value="2" class="calculator-key">2</button><button type="button" data-value="3" class="calculator-key">3</button><button type="button" data-value="+" class="calculator-key key-operator">+</button>
+            <button type="button" data-value="0" class="calculator-key key-zero">0</button><button type="button" data-value="." class="calculator-key">.</button><button type="button" data-action="equals" class="calculator-key key-equals">=</button>
+          </div>
+        </div>
+
+        <div class="date-calculator-card glass-card">
+          <div class="date-tool-title"><span>📅</span><div><strong>日期計算器</strong><small>計算日期差距或推算日期</small></div></div>
+          <div class="date-tool-tabs"><button type="button" class="date-tab active" data-date-tab="difference">日期差距</button><button type="button" class="date-tab" data-date-tab="add">加減天數</button></div>
+          <div id="date-difference-panel" class="date-panel">
+            <label>開始日期<input type="date" id="date-start"></label>
+            <label>結束日期<input type="date" id="date-end"></label>
+            <button type="button" class="date-calculate-button" id="calculate-difference">計算相差天數</button>
+          </div>
+          <div id="date-add-panel" class="date-panel hidden">
+            <label>基準日期<input type="date" id="date-base"></label>
+            <div class="date-number-row"><label>數量<input type="number" id="date-amount" value="7" min="0"></label><label>單位<select id="date-unit"><option value="day">天</option><option value="week">週</option><option value="month">月</option></select></label></div>
+            <label>操作<select id="date-operation"><option value="add">加上</option><option value="subtract">減去</option></select></label>
+            <button type="button" class="date-calculate-button" id="calculate-date">推算日期</button>
+          </div>
+          <div class="date-result" id="date-result">選擇日期後開始計算</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="todo-section" aria-labelledby="todo-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TASKS / TODAY</p>
+          <h2 id="todo-title">待辦事項</h2>
+        </div>
+        <div class="todo-progress-summary"><strong id="todo-progress-percent">0%</strong><span>完成進度</span></div>
+      </div>
+      <div class="todo-dashboard glass-card">
+        <form class="todo-form" id="todo-form">
+          <label class="todo-input-wrap"><span class="sr-only">新增待辦事項</span><input id="todo-input" type="text" maxlength="80" placeholder="輸入新的待辦事項…" required></label>
+          <label class="todo-date-wrap"><span class="sr-only">截止日期</span><input id="todo-due-date" type="date" aria-label="截止日期"></label>
+          <button type="submit" class="todo-add-button">＋ 新增</button>
+        </form>
+        <div class="todo-progress-track"><span id="todo-progress-bar"></span></div>
+        <div class="todo-toolbar"><div class="todo-count" id="todo-count">目前沒有待辦事項</div><div class="todo-filters" role="group" aria-label="待辦事項篩選"><button type="button" class="todo-filter active" data-filter="all">全部</button><button type="button" class="todo-filter" data-filter="active">進行中</button><button type="button" class="todo-filter" data-filter="completed">已完成</button></div></div>
+        <div class="todo-list" id="todo-list" aria-live="polite"><div class="todo-empty">新增第一個待辦事項，開始安排今天的節奏吧。</div></div>
+      </div>
+    </section>
+
+    <footer class="footer-note"><span>TAKE IT EASY</span><span>資料來源：Open-Meteo · Open Exchange Rates</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
